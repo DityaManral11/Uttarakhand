@@ -1,0 +1,399 @@
+/* =======================
+   RESET
+======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* =======================
+   BODY
+======================= */
+body {
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+nav {
+    display: flex;
+    justify-content: center;
+    background: #0f172a;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* =======================
+   HERO (HOME ONLY)
+======================= */
+.hero {
+    height: 75vh;
+    background: url("images/photo1.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-title {
+    font-size: 52px;
+    font-weight: 800;
+    background: rgba(0,0,0,0.5);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.hero-title span {
+    font-size: 20px;
+    display: block;
+    margin-top: 10px;
+    color: #e0f2fe;
+}
+
+/* =======================
+   CONTAINER
+======================= */
+.container {
+    padding: 40px;
+}
+
+/* =======================
+   HOME ONLY HEADINGS (SAFE)
+======================= */
+.simple-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.simple-title::after {
+    content: "";
+    width: 90px;
+    height: 4px;
+    background: #38bdf8;
+    display: block;
+    margin: 8px auto;
+    border-radius: 5px;
+}
+
+/* =======================
+   HOME TEXT
+======================= */
+.tagline,
+.description {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 25px;
+    color: #555;
+}
+
+/* =======================
+   HOME SECTION TITLE ONLY
+======================= */
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 40px 0 20px;
+    color: #0f172a;
+}
+
+/* =======================
+   CARD GRID (USED EVERYWHERE)
+======================= */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* =======================
+   CARDS (NO CHANGE = PLACES SAFE)
+======================= */
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;       /* same height for all */
+    object-fit: cover;   /* important: crop but keep ratio */
+    display: block;
+
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    color: #0f172a;
+}
+
+/* =======================
+   BADGES (PLACES SAFE)
+======================= */
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.adventure { background: #38bdf8; }
+.pilgrimage { background: #f97316; }
+.nature { background: #22c55e; }
+.city { background: #a855f7; }
+
+/* =======================
+   FORM
+======================= */
+form {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #38bdf8;
+}
+
+/* =======================
+   ABOUT PAGE ONLY (ADDED GLAMOUR, DOES NOT TOUCH OTHER PAGES)
+======================= */
+.about-hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.about-hero h1 {
+    font-size: 44px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.about-hero p {
+    font-size: 18px;
+    color: #dbeafe;
+}
+
+.about-card {
+    border-left: 6px solid #38bdf8;
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 768px) {
+
+    .hero-title {
+        font-size: 28px;
+        padding: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .simple-title {
+        font-size: 24px;
+    }
+}
+/* =======================
+   PLACES PAGE HEADING FIX
+   (Make it same as Home .simple-title)
+======================= */
+
+.page-title {
+    text-align: left;
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+/* same underline effect as home heading */
+.page-title::after {
+    content: "";
+    width: 90px;
+    height: 4px;
+    background: #38bdf8;
+    display: block;
+    margin: 8px 0 0;
+    border-radius: 5px;
+}
+/* =======================
+   PROPER CENTER ALIGN FOR BADGE LINE
+======================= */
+
+.card-content {
+    text-align: center;
+}
+
+/* THIS is the real fix */
+.badge {
+    display: inline-block;
+    margin: 4px 4px;
+}
+/* =======================
+   CONTACT PAGE UPGRADE
+======================= */
+
+.contact-hero {
+     text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.contact-hero h1 {
+    font-size: 40px;
+    font-weight: 900;
+}
+
+.contact-hero p {
+    color: #dbeafe;
+}
+
+/* form upgrade (glassy clean look) */
+form {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+form:hover {
+    transform: translateY(-3px);
+}
+
+/* inputs */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 5px rgba(56,189,248,0.4);
+}
+
+/* button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #38bdf8;
+}
+/* =======================
+   GUIDE PAGE HERO
+======================= */
+
+.guide-hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.guide-hero h1 {
+    font-size: 40px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.guide-hero p {
+    color: #dbeafe;
+}
+
+/* cards enhancement for guide only */
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
