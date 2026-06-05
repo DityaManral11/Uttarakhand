@@ -1,399 +1,455 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap');
+
 /* =======================
    RESET
 ======================= */
-* {
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 /* =======================
    BODY
 ======================= */
-body {
+body{
     background: #f5f7fa;
     color: #333;
     line-height: 1.6;
 }
 
+html{
+    scroll-behavior: smooth;
+}
+
 /* =======================
    NAVBAR
 ======================= */
-nav {
+nav{
     display: flex;
     justify-content: center;
-    background: #0f172a;
-    padding: 15px;
+    gap: 20px;
+
+    padding: 18px;
+
     position: sticky;
     top: 0;
+
+    background: rgba(15,23,42,0.9);
+
+    backdrop-filter: blur(10px);
+
     z-index: 1000;
 }
 
-nav a {
+nav a{
     color: white;
     text-decoration: none;
-    margin: 0 15px;
-    font-weight: bold;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
-nav a:hover {
+nav a:hover{
     color: #38bdf8;
+    transform: scale(1.05);
 }
 
 /* =======================
-   HERO (HOME ONLY)
+   HERO
 ======================= */
-.hero {
-    height: 75vh;
-    background: url("images/photo1.jpg") center/cover no-repeat;
+.hero{
+    height: 80vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.45),
+    rgba(0,0,0,0.45)),
+    url("images/photo1.jpg");
+
+    background-size: cover;
+    background-position: center;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     text-align: center;
     color: white;
 }
 
-.hero-title {
-    font-size: 52px;
+.hero-title{
+    font-size: 55px;
     font-weight: 800;
-    background: rgba(0,0,0,0.5);
-    padding: 25px;
-    border-radius: 15px;
+
+    background: rgba(0,0,0,0.45);
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    animation: fadeUp 1s ease;
 }
 
-.hero-title span {
-    font-size: 20px;
+.hero-title span{
     display: block;
     margin-top: 10px;
-    color: #e0f2fe;
+
+    font-size: 22px;
+    color: #dbeafe;
+}
+
+/* =======================
+   ANIMATION
+======================= */
+@keyframes fadeUp{
+
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* =======================
    CONTAINER
 ======================= */
-.container {
-    padding: 40px;
+.container{
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 40px 20px;
 }
 
 /* =======================
-   HOME ONLY HEADINGS (SAFE)
+   TITLES
 ======================= */
-.simple-title {
+.simple-title,
+.page-title,
+.section-title{
+
     text-align: center;
-    font-size: 32px;
+
+    font-size: 34px;
     font-weight: 800;
+
     color: #0f172a;
-    margin-bottom: 10px;
+
+    margin-bottom: 15px;
 }
 
-.simple-title::after {
+.simple-title::after,
+.page-title::after,
+.section-title::after{
+
     content: "";
+
     width: 90px;
     height: 4px;
+
     background: #38bdf8;
+
     display: block;
-    margin: 8px auto;
-    border-radius: 5px;
+
+    margin: 10px auto;
+
+    border-radius: 10px;
 }
 
 /* =======================
-   HOME TEXT
+   TEXT
 ======================= */
 .tagline,
-.description {
+.description,
+.page-subtitle{
+
     text-align: center;
+
     max-width: 750px;
-    margin: 0 auto 25px;
+
+    margin: 0 auto 30px;
+
     color: #555;
 }
 
 /* =======================
-   HOME SECTION TITLE ONLY
+   CARD GRID
 ======================= */
-.section-title {
-    text-align: center;
-    font-size: 30px;
-    font-weight: 800;
-    margin: 40px 0 20px;
-    color: #0f172a;
-}
+.card-grid{
 
-/* =======================
-   CARD GRID (USED EVERYWHERE)
-======================= */
-.card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(260px,1fr));
+
+    gap: 25px;
 }
 
 /* =======================
-   CARDS (NO CHANGE = PLACES SAFE)
+   CARD
 ======================= */
-.card {
+.card{
+
     background: white;
+
     border-radius: 18px;
+
     overflow: hidden;
+
     box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+
     transition: 0.4s;
 }
 
-.card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
-}
+.card:hover{
 
-.card img {
-    width: 100%;
-    height: 200px;       /* same height for all */
-    object-fit: cover;   /* important: crop but keep ratio */
-    display: block;
+    transform: translateY(-10px) scale(1.02);
 
-}
-
-.card-content {
-    padding: 15px;
-}
-
-.card-content h3 {
-    color: #0f172a;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
 }
 
 /* =======================
-   BADGES (PLACES SAFE)
+   CARD IMAGE
 ======================= */
-.badge {
-    display: inline-block;
-    padding: 5px 10px;
-    font-size: 12px;
-    border-radius: 20px;
-    color: white;
-    margin-bottom: 8px;
+.card img{
+
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: 0.5s;
 }
 
-.adventure { background: #38bdf8; }
-.pilgrimage { background: #f97316; }
-.nature { background: #22c55e; }
-.city { background: #a855f7; }
+.card:hover img{
+    transform: scale(1.08);
+}
+
+/* =======================
+   CARD CONTENT
+======================= */
+.card-content{
+
+    padding: 18px;
+    text-align: center;
+}
+
+.card-content h3{
+
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.card-content p{
+    line-height: 1.7;
+}
+
+/* =======================
+   BADGES
+======================= */
+.badge{
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    font-size: 12px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    margin-bottom: 10px;
+}
+
+.adventure{
+    background: #38bdf8;
+}
+
+.pilgrimage{
+    background: #f97316;
+}
+
+.nature{
+    background: #22c55e;
+}
+
+.city{
+    background: #a855f7;
+}
+
+/* =======================
+   HERO PAGES
+======================= */
+.about-hero,
+.contact-hero,
+.guide-hero{
+
+    text-align: center;
+
+    padding: 70px 20px;
+
+    background:
+    linear-gradient(135deg,
+    #0f172a,
+    #1e3a8a);
+
+    color: white;
+
+    border-radius: 20px;
+
+    margin-bottom: 40px;
+}
+
+.about-hero h1,
+.contact-hero h1,
+.guide-hero h1{
+
+    font-size: 50px;
+
+    font-weight: 800;
+
+    margin-bottom: 10px;
+}
+
+.about-hero p,
+.contact-hero p,
+.guide-hero p{
+
+    color: #dbeafe;
+
+    font-size: 18px;
+}
 
 /* =======================
    FORM
 ======================= */
-form {
-    max-width: 500px;
+form{
+
+    max-width: 600px;
+
     margin: auto;
+
     background: white;
-    padding: 20px;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+input,
+textarea{
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin: 12px 0;
+
+    border: 1px solid #ddd;
+
     border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+    outline: none;
 }
 
-input, textarea {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
+input:focus,
+textarea:focus{
 
-button {
-    width: 100%;
-    padding: 10px;
-    background: #0f172a;
-    color: white;
-    border: none;
-    border-radius: 5px;
-}
+    border-color: #38bdf8;
 
-button:hover {
-    background: #38bdf8;
+    box-shadow: 0 0 6px rgba(56,189,248,0.35);
 }
 
 /* =======================
-   ABOUT PAGE ONLY (ADDED GLAMOUR, DOES NOT TOUCH OTHER PAGES)
+   BUTTON
 ======================= */
-.about-hero {
-    text-align: center;
-    padding: 50px 20px;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+button{
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+    linear-gradient(135deg,
+    #0f172a,
+    #1e3a8a);
+
     color: white;
-    border-radius: 15px;
-    margin-bottom: 30px;
-}
 
-.about-hero h1 {
-    font-size: 44px;
-    font-weight: 900;
-    margin-bottom: 10px;
-}
+    font-weight: bold;
 
-.about-hero p {
-    font-size: 18px;
-    color: #dbeafe;
-}
+    cursor: pointer;
 
-.about-card {
-    border-left: 6px solid #38bdf8;
     transition: 0.3s;
 }
 
-.about-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+button:hover{
+
+    background: #38bdf8;
+
+    transform: scale(1.02);
+}
+
+/* =======================
+   FOOTER
+======================= */
+footer{
+
+    background: #0f172a;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+    margin-top: 50px;
 }
 
 /* =======================
    RESPONSIVE
 ======================= */
-@media (max-width: 768px) {
+@media(max-width:768px){
 
-    .hero-title {
-        font-size: 28px;
-        padding: 15px;
-    }
-
-    nav {
+    nav{
         flex-wrap: wrap;
     }
 
-    nav a {
-        margin: 8px;
+    .hero-title{
+        font-size: 30px;
+        padding: 20px;
     }
 
-    .simple-title {
-        font-size: 24px;
+    .hero-title span{
+        font-size: 16px;
     }
-}
-/* =======================
-   PLACES PAGE HEADING FIX
-   (Make it same as Home .simple-title)
-======================= */
 
-.page-title {
-    text-align: left;
-    font-size: 32px;
-    font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 10px;
-}
+    .about-hero h1,
+    .contact-hero h1,
+    .guide-hero h1{
+        font-size: 34px;
+    }
 
-/* same underline effect as home heading */
-.page-title::after {
-    content: "";
-    width: 90px;
-    height: 4px;
-    background: #38bdf8;
-    display: block;
-    margin: 8px 0 0;
-    border-radius: 5px;
-}
-/* =======================
-   PROPER CENTER ALIGN FOR BADGE LINE
-======================= */
+    .simple-title,
+    .page-title,
+    .section-title{
+        font-size: 26px;
+    }
 
-.card-content {
-    text-align: center;
-}
-
-/* THIS is the real fix */
-.badge {
-    display: inline-block;
-    margin: 4px 4px;
-}
-/* =======================
-   CONTACT PAGE UPGRADE
-======================= */
-
-.contact-hero {
-     text-align: center;
-    padding: 50px 20px;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    color: white;
-    border-radius: 15px;
-    margin-bottom: 30px;
-}
-
-.contact-hero h1 {
-    font-size: 40px;
-    font-weight: 900;
-}
-
-.contact-hero p {
-    color: #dbeafe;
-}
-
-/* form upgrade (glassy clean look) */
-form {
-    max-width: 500px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-    transition: 0.3s;
-}
-
-form:hover {
-    transform: translateY(-3px);
-}
-
-/* inputs */
-input, textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    outline: none;
-    transition: 0.2s;
-}
-
-input:focus, textarea:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 5px rgba(56,189,248,0.4);
-}
-
-/* button */
-button {
-    width: 100%;
-    padding: 12px;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    background: #38bdf8;
-}
-/* =======================
-   GUIDE PAGE HERO
-======================= */
-
-.guide-hero {
-    text-align: center;
-    padding: 50px 20px;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    color: white;
-    border-radius: 15px;
-    margin-bottom: 30px;
-}
-
-.guide-hero h1 {
-    font-size: 40px;
-    font-weight: 900;
-    margin-bottom: 10px;
-}
-
-.guide-hero p {
-    color: #dbeafe;
-}
-
-/* cards enhancement for guide only */
-.card:hover {
-    transform: translateY(-8px) scale(1.02);
+    .container{
+        padding: 20px;
+    }
 }
